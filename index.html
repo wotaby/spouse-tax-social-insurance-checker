@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>配偶者控除×社保 年収の壁 世帯手取りチェッカー</title><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<h1>共働き・パート「年収の壁」世帯手取り＆働き損ゾーン防衛チェッカー</h1>
+<p><span class="badge">参考目安（2026年12月時点・令和8年度改正基準）</span> <span class="note">料率・金額は手入力で上書きできます。</span></p>
+<section><h2>本人（主たる生計維持者）</h2>
+<label>年収（給与収入・円）<input type="number" id="selfIncome" min="0"></label>
+<label>会社の配偶者手当（月額・円）<input type="number" id="allowance" min="0"></label>
+<label>配偶者手当の支給上限（配偶者年収・円）<input type="number" id="allowanceCap" min="0"></label>
+<label>本人の社保率目安（%）<input type="number" id="selfSocRate" min="0" step="0.01"></label></section>
+<section><h2>配偶者（パートナー）</h2>
+<label>想定年収（円）<input type="number" id="spouseIncome" min="0" step="10000"></label>
+<input type="range" id="spouseSlider" min="0" max="3000000" step="10000" aria-label="配偶者年収スライダー">
+<label>週の所定労働時間（h）<input type="number" id="hours" min="0" step="0.5"></label>
+<label>勤務先規模<select id="large"><option value="yes">51人以上（特定適用事業所）</option><option value="no">50人以下</option></select></label>
+<label>年齢区分<select id="age"><option value="u40">40歳未満</option><option value="40_64">40〜64歳（介護保険あり）</option></select></label>
+<label>学生<select id="student"><option value="no">一般</option><option value="yes">昼間学生</option></select></label>
+<label>国保加入時の年間国保料目安（円）<input type="number" id="kokuho" min="0"></label>
+<label>勤務先社保率 40歳未満（%）<input type="number" id="socRateU40" min="0" step="0.01"></label>
+<label>勤務先社保率 40〜64歳（%）<input type="number" id="socRate40" min="0" step="0.01"></label></section>
+<section><h2>世帯手取りサマリー</h2><div id="summary"></div></section>
+<section><h2>年収ポイント比較（働き損ゾーン）</h2><table id="compare"></table><p id="zone"></p></section>
+<section><h2>トラップアラート</h2><ul id="alerts"></ul></section>
+<section><h2>確認チェックリスト</h2><textarea id="checklist" rows="9" readonly></textarea><button id="copy" type="button">1クリックコピー</button> <button id="reset" type="button">設定リセット</button></section>
+<footer><p>免責: 本ツールの試算は令和8年分税制改正・2026年10月社保改正および協会けんぽ東京支部料率等に基づく概算目安です。実際の税額・社会保険料は標準報酬月額・お住まいの自治体・会社の就業規則により異なります。</p></footer>
+</main><script src="app.js"></script></body></html>
